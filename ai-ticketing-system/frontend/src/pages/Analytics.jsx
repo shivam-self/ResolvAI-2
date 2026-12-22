@@ -32,6 +32,25 @@ const CustomTooltip = ({ active, payload, label }) => {
   );
 };
 
+// Downloads an array of flat objects as a CSV file (values quoted per RFC 4180)
+function CsvButton({ rows, filename }) {
+  const download = () => {
+    const cols = Object.keys(rows[0]);
+    const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const csv = [cols.join(','), ...rows.map(r => cols.map(c => cell(r[c])).join(','))].join('\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+    const a = Object.assign(document.createElement('a'), { href: url, download: filename });
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+  if (!rows?.length) return null;
+  return (
+    <button onClick={download} title={`Download ${filename}`} className="text-[11px] font-mono text-neutral-500 hover:text-[#22c55e] transition-colors">
+      CSV ↓
+    </button>
+  );
+}
+
 export default function Analytics() {
   const [activeTab, setActiveTab] = useState('evals'); // 'evals' | 'operations'
   const [overview, setOverview] = useState(null);
@@ -670,7 +689,10 @@ export default function Analytics() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Department Load Chart */}
             <div className="p-5 sm:p-6 rounded-2xl bg-[#141416] border border-neutral-800">
-              <h2 className="text-sm font-semibold text-neutral-300 uppercase tracking-wider mb-4">Department Load</h2>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-sm font-semibold text-neutral-300 uppercase tracking-wider">Department Load</h2>
+                <CsvButton rows={deptLoad} filename="department-load.csv" />
+              </div>
               {safeDeptLoad.length > 0 ? (
                 <ResponsiveContainer width="100%" height={280}>
                   <BarChart data={safeDeptLoad} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
@@ -691,7 +713,10 @@ export default function Analytics() {
 
             {/* Top Categories */}
             <div className="p-5 sm:p-6 rounded-2xl bg-[#141416] border border-neutral-800">
-              <h2 className="text-sm font-semibold text-neutral-300 uppercase tracking-wider mb-4">Top 5 Categories (This Week)</h2>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-sm font-semibold text-neutral-300 uppercase tracking-wider">Top 5 Categories (This Week)</h2>
+                <CsvButton rows={topCats} filename="top-categories.csv" />
+              </div>
               {safeTopCats.length > 0 ? (
                 <ResponsiveContainer width="100%" height={280}>
                   <PieChart>
@@ -729,7 +754,9 @@ export default function Analytics() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Avg Resolution Time by Department */}
             <div className="p-5 sm:p-6 rounded-2xl bg-[#141416] border border-neutral-800">
-              <h2 className="text-sm font-semibold text-neutral-300 uppercase tracking-wider mb-4">Avg Resolution Time (hours)</h2>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-sm font-semibold text-neutral-300 uppercase tracking-wider">Avg Resolution Time (hours)</h2>
+              </div>
               {safeDeptLoad.length > 0 ? (
                 <ResponsiveContainer width="100%" height={280}>
                   <BarChart data={safeDeptLoad} margin={{ top: 5, right: 20, left: 0, bottom: 5 }}>
@@ -750,7 +777,10 @@ export default function Analytics() {
 
             {/* Severity Distribution */}
             <div className="p-5 sm:p-6 rounded-2xl bg-[#141416] border border-neutral-800">
-              <h2 className="text-sm font-semibold text-neutral-300 uppercase tracking-wider mb-4">Severity Distribution</h2>
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="text-sm font-semibold text-neutral-300 uppercase tracking-wider">Severity Distribution</h2>
+                <CsvButton rows={severityDist} filename="severity-distribution.csv" />
+              </div>
               {safeSeverityDist.length > 0 ? (
                 <ResponsiveContainer width="100%" height={280}>
                   <PieChart>
