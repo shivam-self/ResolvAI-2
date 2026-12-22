@@ -137,11 +137,16 @@ function SLABadge({ slaStatus }) {
 
 // ─── Main Component ────────────────────────────────────────────────────────
 
+const FILTERS_KEY = 'resolv_ticket_filters';
+
 export default function TicketList() {
   const navigate = useNavigate();
   const [tickets, setTickets]       = useState([]);
   const [loading, setLoading]       = useState(true);
-  const [filters, setFilters]       = useState({ status: '', severity: '', category: '', department: '', sla_status: '', search: '' });
+  const [filters, setFilters]       = useState(() => {
+    const empty = { status: '', severity: '', category: '', department: '', sla_status: '', search: '' };
+    try { return { ...empty, ...JSON.parse(localStorage.getItem(FILTERS_KEY) || '{}') }; } catch { return empty; }
+  });
   const [showFilters, setShowFilters] = useState(false);
   const [replyModal, setReplyModal] = useState({ show: false, ticket: null, text: '', loading: false });
 
@@ -172,6 +177,11 @@ export default function TicketList() {
     } finally {
       if (!silent) setLoading(false);
     }
+  }, [filters]);
+
+  // Remember filters across reloads
+  useEffect(() => {
+    localStorage.setItem(FILTERS_KEY, JSON.stringify(filters));
   }, [filters]);
 
   // Initial load
