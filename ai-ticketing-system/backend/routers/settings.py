@@ -134,3 +134,31 @@ def test_slack_webhook(data: TestSlackRequest, db: Session = Depends(get_db), cu
             raise HTTPException(status_code=400, detail=f"Slack returned status {response.status}")
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Failed to post to Slack: {str(e)}")
+
+
+@router.get("/system-health")
+def system_health(db: Session = Depends(get_db)):
+    """Live status of the database and integrations, plus ticket volume. Admin only."""
+    import time
+    from sqlalchemy import text
+    from models import Ticket
+
+    started = time.perf_counter()
+    try:
+        db.execute(text("SELECT 1"))
+        db_ok = True
+    except Exception:
+        db_ok = False
+    db_latency_ms = round((time.perf_counter() - started) * 1000, 1)
+
+    groq_key = get_setting_value(db, "groq_api_key", "GROQ_API_KEY")
+    slack_url = get_setting_value(db, "slack_webhook_url", "SLACK_WEBHOOK_URL")
+
+    return {
+        "status": "healthy" if db_ok else "degraded",
+        "environment": os.getenv("ENVIRONMENT", "development"),
+        "database": {"ok": db_ok, "latency_ms": db_latency_ms, "engine": db.get_bind().dialect.name},
+        "ai_provider": {"name": "groq", "configured": bool(groq_key and groq_key.startswith("gsk_"))},
+        "slack": {"configured": bool(slack_url and slack_url.startswith("http"))},
+        "tickets_total": db.query(Ticket).count() if db_ok else None,
+    }
