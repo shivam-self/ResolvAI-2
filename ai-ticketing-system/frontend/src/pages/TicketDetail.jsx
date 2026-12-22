@@ -15,7 +15,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import {
   ArrowLeft, Clock, User, MessageSquare, Send,
   AlertTriangle, CheckCircle2, Loader2, ArrowUpCircle, RefreshCw,
-  FileText, Bot, Lightbulb, Lock, ShieldCheck, Cpu, Terminal, Shield, Layers, Activity
+  FileText, Bot, Lightbulb, Lock, ShieldCheck, Cpu, Terminal, Shield, Layers, Activity, Link2, Check
 } from 'lucide-react';
 import { ticketApi, knowledgeApi } from '../api.js';
 import TicketFlowGraph from '../components/TicketFlowGraph.jsx';
@@ -32,6 +32,7 @@ export default function TicketDetail({ role = 'employee', userEmail = '' }) {
   const [agentTrace, setAgentTrace] = useState(null);
   const [duplicates, setDuplicates] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [linkCopied, setLinkCopied] = useState(false);
   const [replyForm, setReplyForm] = useState('');
   const [suggestionForm, setSuggestionForm] = useState('');
   const [statusUpdate, setStatusUpdate] = useState('');
@@ -251,6 +252,18 @@ export default function TicketDetail({ role = 'employee', userEmail = '' }) {
         <div className="flex-1">
           <div className="flex items-center gap-3 mb-1 flex-wrap">
             <span className="text-sm text-gray-500 font-mono">#{ticket.id}</span>
+            <button
+              onClick={async () => {
+                await navigator.clipboard.writeText(window.location.href);
+                setLinkCopied(true);
+                setTimeout(() => setLinkCopied(false), 1500);
+              }}
+              title="Copy link to this ticket"
+              aria-label="Copy link to this ticket"
+              className="p-1 rounded text-gray-500 hover:text-white hover:bg-white/10 transition-colors"
+            >
+              {linkCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Link2 className="w-3.5 h-3.5" />}
+            </button>
             <span className={getSeverityClass(ticket.severity)}>{ticket.severity}</span>
             <span className={getStatusClass(ticket.status)}>{ticket.status}</span>
             <DetailSLABadge slaStatus={ticket.sla_status} />
