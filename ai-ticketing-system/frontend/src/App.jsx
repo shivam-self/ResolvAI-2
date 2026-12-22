@@ -9,7 +9,7 @@ import { GoogleOAuthProvider } from '@react-oauth/google';
 import {
   Headphones, ListTodo, Users, BarChart3, LayoutDashboard,
   Menu, CircleDot, LogOut, User, ShieldCheck, FileText, Settings,
-  X, UserCheck, Shield, BookOpen, Loader2, AlertCircle
+  X, UserCheck, Shield, BookOpen, Loader2, AlertCircle, Activity
 } from 'lucide-react';
 import { authApi, getAuthToken, setAuthToken, clearAuthToken, decodeJwtPayload } from './api.js';
 
@@ -27,6 +27,7 @@ const EmployeeDirectory = lazy(() => import('./pages/EmployeeDirectory.jsx'));
 const EmployeeDashboard = lazy(() => import('./pages/EmployeeDashboard.jsx'));
 const Analytics = lazy(() => import('./pages/Analytics.jsx'));
 const KnowledgeBase = lazy(() => import('./pages/KnowledgeBase.jsx'));
+const SystemHealth = lazy(() => import('./pages/SystemHealth.jsx'));
 
 function PageFallback() {
   return (
@@ -101,6 +102,7 @@ const adminNavItems = [
   { path: '/employee-dashboard', icon: LayoutDashboard, label: 'Staff Workspace' },
   { path: '/knowledge', icon: BookOpen, label: 'Knowledge Base & RAG' },
   { path: '/analytics', icon: BarChart3, label: 'Analytics Dashboard' },
+  { path: '/system-health', icon: Activity, label: 'System Health' },
 ];
 
 // ─── NavItem ──────────────────────────────────────────────
@@ -416,6 +418,7 @@ export default function App() {
                     <Route path="/employee-dashboard" element={<EmployeeDashboard userEmail={auth.email} currentUser={auth} />} />
                     <Route path="/knowledge" element={<KnowledgeBase user={auth} />} />
                     <Route path="/analytics" element={<Analytics />} />
+                    <Route path="/system-health" element={<SystemHealth />} />
                     <Route path="*" element={<Navigate to="/analytics" replace />} />
                   </>
                 ) : auth.role === 'employee' ? (

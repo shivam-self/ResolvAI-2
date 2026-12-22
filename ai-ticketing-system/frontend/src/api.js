@@ -196,6 +196,7 @@ export const settingsApi = {
   get: () => request('/settings/'),
   update: (data) => request('/settings/', { method: 'POST', body: JSON.stringify(data) }),
   testSlack: (webhook_url) => request('/settings/test-slack', { method: 'POST', body: JSON.stringify({ webhook_url }) }),
+  systemHealth: () => request('/settings/system-health'),
 };
 
 // ─── Health ───────────────────────────────────────────────────────────────────
