@@ -7,6 +7,15 @@ import {
 } from 'lucide-react';
 import { knowledgeApi } from '../api';
 
+// Wraps every case-insensitive match of `term` in <mark> (split with a capture group puts matches at odd indexes)
+function Highlight({ text, term }) {
+  if (!term.trim()) return text;
+  const escaped = term.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.split(new RegExp(`(${escaped})`, 'gi')).map((part, i) =>
+    i % 2 ? <mark key={i} className="bg-[#22c55e]/25 text-white rounded px-0.5">{part}</mark> : part
+  );
+}
+
 export default function KnowledgeBase({ user }) {
   const [activeTab, setActiveTab] = useState('articles'); // 'articles' | 'rag_playground' | 'pii_sandbox' | 'incidents'
   const [articles, setArticles] = useState([]);
@@ -264,11 +273,11 @@ export default function KnowledgeBase({ user }) {
                   </div>
 
                   <h3 className="text-sm font-bold text-white group-hover:text-[#22c55e] transition-colors line-clamp-2 mb-2">
-                    {art.title}
+                    <Highlight text={art.title} term={searchFilter} />
                   </h3>
 
                   <p className="text-xs text-neutral-400 line-clamp-4 leading-relaxed font-normal whitespace-pre-line">
-                    {art.content}
+                    <Highlight text={art.content} term={searchFilter} />
                   </p>
                 </div>
 
