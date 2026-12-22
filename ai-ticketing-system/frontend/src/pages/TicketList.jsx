@@ -147,6 +147,20 @@ export default function TicketList() {
 
   // ─── API ─────────────────────────────────────────────────────────────────
   const pollRef = useRef(null);
+  const searchRef = useRef(null);
+
+  // "/" jumps to search from anywhere on the page (unless already typing in a field)
+  useEffect(() => {
+    const onKey = (e) => {
+      const tag = document.activeElement?.tagName;
+      if (e.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) {
+        e.preventDefault();
+        searchRef.current?.focus();
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   const fetchTickets = useCallback(async (silent = false) => {
     if (!silent) setLoading(true);
@@ -262,13 +276,19 @@ export default function TicketList() {
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
         <input
           type="text"
-          placeholder="Search tickets by title, email, category..."
+          placeholder="Search tickets by title, email, category...  (Esc to clear)"
           value={filters.search}
           onChange={(e) => setFilters({ ...filters, search: e.target.value })}
-          onKeyDown={(e) => e.key === 'Enter' && handleFilter()}
-          className="input-field pl-11 pr-4 py-3 text-sm w-full"
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') handleFilter();
+            if (e.key === 'Escape') { setFilters({ ...filters, search: '' }); e.currentTarget.blur(); }
+          }}
+          ref={searchRef}
+          aria-keyshortcuts="/"
+          className="input-field pl-11 pr-12 py-3 text-sm w-full"
           id="filter-search"
         />
+        <kbd className="absolute right-4 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded border border-white/10 text-[10px] font-mono text-gray-500 pointer-events-none">/</kbd>
       </div>
 
       {/* ── Filters Panel ─────────────────────────────────────────────── */}
