@@ -8,7 +8,7 @@ import LandingCarousel from '../components/LandingCarousel.jsx';
 import {
   ArrowRight, ShieldCheck, User, Bot, AlertTriangle,
   MessageSquare, CheckCircle2, Headphones,
-  X, UserPlus, LogIn, ExternalLink, Zap, Users, Loader2,
+  X, ExternalLink, Zap, Users, Loader2,
   Terminal, Database, Server, Lock, Layers,
   Activity, BarChart3, Clock, ChevronDown, Check, Play,
   Copy, RefreshCw, Cpu, GitBranch, ArrowUpRight
@@ -130,7 +130,6 @@ function GoogleOAuthButton({ onSuccess, onError }) {
 
 export default function LandingPage({ onLogin }) {
   const [showLoginModal, setShowLoginModal] = useState(false);
-  const [authTab, setAuthTab] = useState('login');
   const [showDocsModal, setShowDocsModal] = useState(false);
   const [showDemoOverlay, setShowDemoOverlay] = useState(false);
   const [overlayScenario, setOverlayScenario] = useState('ai-triage');
@@ -145,17 +144,6 @@ export default function LandingPage({ onLogin }) {
 
   const currentPreset = SANDBOX_PRESETS[activePresetIndex];
 
-  // Auth form states
-  const [loginEmail, setLoginEmail] = useState('');
-  const [loginPassword, setLoginPassword] = useState('');
-  const [loginError, setLoginError] = useState('');
-  const [loginLoading, setLoginLoading] = useState(false);
-
-  const [regName, setRegName] = useState('');
-  const [regEmail, setRegEmail] = useState('');
-  const [regPassword, setRegPassword] = useState('');
-  const [regError, setRegError] = useState('');
-  const [regLoading, setRegLoading] = useState(false);
   const [googleError, setGoogleError] = useState('');
 
   const [quickLoading, setQuickLoading] = useState(null);
@@ -169,7 +157,6 @@ export default function LandingPage({ onLogin }) {
     if (quickLoading) return;
     setQuickLoading(type);
     setQuickError('');
-    setLoginError('');
 
     const wakeTimer = setTimeout(() => {
       setIsWakingBackend(true);
@@ -229,14 +216,14 @@ export default function LandingPage({ onLogin }) {
           <div className="flex items-center gap-2.5">
             <button
               id="header-sign-in-btn"
-              onClick={() => { setAuthTab('login'); setShowLoginModal(true); }}
+              onClick={() => { setShowLoginModal(true); }}
               className="px-3.5 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-xs font-semibold text-neutral-200 transition-colors active:scale-95"
             >
               Sign In
             </button>
             <button
               id="header-register-btn"
-              onClick={() => { setAuthTab('register'); setShowLoginModal(true); }}
+              onClick={() => { setShowLoginModal(true); }}
               className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white text-black font-semibold text-xs hover:bg-neutral-200 transition-colors active:scale-95"
             >
               Get Started <ArrowRight className="w-3.5 h-3.5" />
@@ -631,7 +618,7 @@ export default function LandingPage({ onLogin }) {
               <div className="flex items-center gap-2">
                 <span className="text-[11px] text-neutral-400">Ready to test with your own account?</span>
                 <button
-                  onClick={() => { setAuthTab('register'); setShowLoginModal(true); }}
+                  onClick={() => { setShowLoginModal(true); }}
                   className="text-white hover:text-[#22c55e] font-semibold text-xs transition-colors"
                 >
                   Create free account →
@@ -1017,7 +1004,7 @@ export default function LandingPage({ onLogin }) {
 
           <div className="flex flex-wrap items-center justify-center gap-3 relative z-10">
             <button
-              onClick={() => { setAuthTab('register'); setShowLoginModal(true); }}
+              onClick={() => { setShowLoginModal(true); }}
               className="px-6 py-3 rounded-lg bg-white text-black font-semibold text-sm hover:bg-neutral-200 transition-colors flex items-center gap-2 active:scale-95"
             >
               Get Started for Free <ArrowRight className="w-4 h-4" />
