@@ -3,6 +3,8 @@
 
 > Based on [adit-syntax/ResolvAI](https://github.com/adit-syntax/ResolvAI). Extended and deployed by Shivam Gupta — live at https://ai-ticketing-frontend-3253.onrender.com
 
+> **Try it:** open the live site → **Sign In** → pick a portal (Corporate Admin, Support Staff or Customer). One click, no password. Planned work is tracked in [ROADMAP.md](ROADMAP.md).
+
 [![Backend Tests](https://img.shields.io/badge/pytest-33%20passed%20%7C%20100%25-brightgreen.svg)](#-testing)
 [![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11-blue.svg)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.104.1-009688.svg)](https://fastapi.tiangolo.com/)
@@ -374,6 +376,7 @@ All endpoints require an `Authorization: Bearer <JWT>` header unless marked 🔓
 | `GET` | `/api/settings/` | 🛡️ Fetch current system settings (secrets masked) |
 | `POST` | `/api/settings/` | 🛡️ Save Groq API key, model choice, or Slack webhook URL |
 | `POST` | `/api/settings/test-slack` | 🛡️ 🧪 Send test alert card to configured Slack channel |
+| `GET` | `/api/settings/system-health` | 🛡️ Live DB latency, AI provider / Slack status and ticket count |
 
 ### 👥 Employees (`/api/employees`)
 | Method | Endpoint | Description |
