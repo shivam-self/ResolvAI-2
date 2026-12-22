@@ -913,7 +913,16 @@ export default function UserPortal({ userEmail, onLogout, onUpdateEmail }) {
                   onChange={(e) => setDescription(e.target.value)}
                   className="input-field resize-none"
                   id="issue-description"
+                  aria-describedby="issue-description-count"
                 />
+                <p
+                  id="issue-description-count"
+                  className={`mt-1.5 text-xs text-right font-mono ${description.trim().length >= 10 ? 'text-emerald-400/80' : 'text-neutral-500'}`}
+                >
+                  {description.trim().length < 10
+                    ? `${10 - description.trim().length} more characters needed`
+                    : `${description.trim().length} characters`}
+                </p>
               </div>
 
               {/* File upload */}
